@@ -1,1 +1,154 @@
 /* You can add global styles to this file, and also import other style files */
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  /* Light-gray semi-transparent overlay layered above the background image */
+  background: linear-gradient(rgba(0, 0, 0, 0.30)),
+    url('assets/main_images/millway_main_background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+main, .main {
+  background: transparent;
+}
+
+/* Layout: center column and vertically center content */
+main, .main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.25rem;
+  min-height: 100vh;
+  padding: 3rem 1rem 2rem;
+  box-sizing: border-box;
+}
+
+/* Center any standalone SVGs and ensure SVG text uses white fill */
+main > svg,
+svg {
+  display: block;
+  margin: 0 auto;
+}
+
+svg text,
+svg tspan {
+  fill: #ffffff !important;
+}
+
+/* Default page text color to white for contrast over the background */
+body,
+h1,
+p,
+button,
+a {
+  color: #ffffff;
+}
+
+/* Modern contact form styles */
+.contact-form {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255,255,255,0.88);
+  color: #0b1220;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(16,24,40,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow: hidden; /* Clip any child overflow so rounded corners hide inner edges */
+}
+
+.contact-form label {
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: inherit;
+}
+
+/* ✅ ONE unified style for ALL inputs/selects/textarea */
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid rgba(16,24,40,0.08);
+  font-size: 1rem;
+  font-family: inherit;
+  background: #ffffff;
+  color: #0b1220;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+/* Focus style to match modern inputs */
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: rgba(16,24,40,0.18);
+  box-shadow: 0 0 0 3px rgba(122,0,255,0.12);
+}
+
+/* Date input tweaks to stay consistent */
+.contact-form input[type="date"] {
+  height: 44px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Keep textarea nice */
+.contact-form textarea {
+  min-height: 120px;
+}
+
+/* Button */
+.contact-form button[type="submit"] {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 0;
+  cursor: pointer;
+  background: linear-gradient(90deg, #ff4d6d 0%, #7a00ff 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 6px 18px rgba(122,0,255,0.18);
+}
+
+.contact-form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* small-screen tweak so date control stays neat */
+@media (max-width: 520px) {
+  .contact-form { padding: 1rem; border-radius: 10px; }
+  .contact-form input[type="date"] { height: 42px; }
+  main > svg { margin-top: 1rem; max-width: 60%; }
+}
+
+/* Force-fill common SVG shape elements inside main so logo paths render white */
+main > svg path,
+main > svg rect,
+main > svg circle,
+main > svg ellipse,
+main > svg polygon,
+main > svg polyline {
+  fill: #ffffff !important;
+  stroke: none !important;
+}

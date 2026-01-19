@@ -1,0 +1,160 @@
+/* --- Radio/choice controls that match the form --- */
+.choice-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.choice-pill {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.choice-pill input[type="radio"] {
+  margin: 0;
+  transform: translateY(1px);
+}
+
+.choice-pill:has(input:checked) {
+  border-color: #111827;
+}
+
+/* --- Segmented slider row (labels always visible) --- */
+.segmented {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.seg-label {
+  font-size: 14px;
+  color: #111827;
+  min-width: 48px;
+  text-align: center;
+}
+
+/* slider */
+.seg-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.seg-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.seg-track {
+  width: 60px;
+  height: 32px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  border: 1px solid #d1d5db;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  box-sizing: border-box;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.seg-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  transform: translateX(0);
+  transition: transform 160ms ease;
+}
+
+.seg-switch input:checked + .seg-track {
+  background: #111827;
+  border-color: #111827;
+}
+
+.seg-switch input:checked + .seg-track .seg-thumb {
+  transform: translateX(26px);
+}
+
+/* error text */
+.field-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #b91c1c;
+}
+
+/* --- Inline radio options (same line, no big boxes) --- */
+.radio-inline {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 8px;
+  flex-wrap: wrap; /* keeps it nice on mobile */
+}
+
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.radio-option input[type="radio"] {
+  margin: 0;
+}
+
+.form-label {
+  display: inline-block; /* ensures single line */
+}
+
+/* required indicator */
+.req {
+  color: #b91c1c;
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+/* disabled button styling */
+button.btn-disabled,
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: grayscale(30%);
+}
+
+.form-warning {
+  color: #dc2626; /* red */
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.svg-hero {
+  position: relative;
+}
+
+.svg-banner {
+  width: 100vw;
+  margin-top: -50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(26, 26, 26, 0.75); /* light grey w/ transparency */
+  padding-top: 32px;
+}
